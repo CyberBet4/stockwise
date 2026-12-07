@@ -54,17 +54,44 @@ export function Badge({
   )
 }
 
+const statusTones: Record<string, Tone> = {
+  Active: 'success',
+  Success: 'success',
+  Successful: 'success',
+  Synced: 'success',
+  Resolved: 'success',
+  'Pending Invitation': 'warning',
+  Pending: 'warning',
+  Warning: 'warning',
+  'Under Review': 'warning',
+  Connecting: 'warning',
+  Suspended: 'danger',
+  Failed: 'danger',
+  'Sync Error': 'danger',
+  Conflict: 'danger',
+  Open: 'danger',
+  Inactive: 'neutral',
+  Offline: 'neutral',
+  Revoked: 'neutral',
+  'In Progress': 'info',
+  Syncing: 'info',
+  Retrying: 'info',
+  Critical: 'danger',
+  Expired: 'danger',
+  Urgent: 'danger',
+  'At Risk': 'danger',
+  High: 'warning',
+  'Due Soon': 'warning',
+  'Near Expiry': 'warning',
+  Medium: 'info',
+  Planned: 'info',
+  Low: 'success',
+  Sufficient: 'success',
+  Safe: 'success',
+}
+
 export function StatusBadge({ status }: { status: string }) {
-  const tone: Tone =
-    status === 'Active' || status === 'Success'
-      ? 'success'
-      : status === 'Pending Invitation' || status === 'Warning'
-        ? 'warning'
-        : status === 'Suspended' || status === 'Failed'
-          ? 'danger'
-          : status === 'Inactive'
-            ? 'neutral'
-            : 'muted'
+  const tone: Tone = statusTones[status] ?? 'muted'
   return <Badge tone={tone}>{status}</Badge>
 }
 

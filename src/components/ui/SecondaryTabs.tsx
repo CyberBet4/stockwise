@@ -6,6 +6,7 @@ interface TabsProps<T extends string> {
   onChange: (value: T) => void
   className?: string
   ariaLabel?: string
+  wrap?: boolean
 }
 
 export function SecondaryTabs<T extends string>({
@@ -14,11 +15,13 @@ export function SecondaryTabs<T extends string>({
   onChange,
   className,
   ariaLabel = 'Sections',
+  wrap = false,
 }: TabsProps<T>) {
   return (
     <div
       className={cn(
-        'inline-flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-[12px] border border-[#E5E7EB] bg-white p-1',
+        'inline-flex w-fit max-w-full items-center gap-1 rounded-[12px] border border-[#E5E7EB] bg-white p-1',
+        wrap ? 'flex-wrap' : 'overflow-x-auto',
         className,
       )}
       role="tablist"

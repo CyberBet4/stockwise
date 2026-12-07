@@ -3,6 +3,8 @@ import { AppShell } from './components/layout/AppShell'
 import { ToastProvider, useToast } from './components/feedback/ToastProvider'
 import { UserManagementPage } from './features/user-management/UserManagementPage'
 import { MasterDataPage } from './features/master-data/MasterDataPage'
+import { ForecastingPage } from './features/forecasting/ForecastingPage'
+import { IntegrationPage } from './features/integrations/IntegrationPage'
 import { ModulePlaceholder } from './features/placeholder/ModulePlaceholder'
 import { FACILITIES, SEED_ACTIVITIES, SEED_ROLES, SEED_USERS, DEFAULT_SECURITY_POLICIES } from './data/seed'
 import {
@@ -26,6 +28,8 @@ import type {
   UnitConversion,
   User,
   UserManagementTab,
+  ForecastingTab,
+  IntegrationTab,
 } from './types'
 
 function AppContent() {
@@ -33,6 +37,8 @@ function AppContent() {
   const [activeModule, setActiveModule] = useState<string>('User Management')
   const [userTab, setUserTab] = useState<UserManagementTab>('Users')
   const [masterTab, setMasterTab] = useState<MasterDataTab>('Item Catalogue')
+  const [forecastingTab, setForecastingTab] = useState<ForecastingTab>('Forecasting Overview')
+  const [integrationTab, setIntegrationTab] = useState<IntegrationTab>('Integration Overview')
   const [location, setLocation] = useState('Central Medical Store')
   const [users, setUsers] = useState<User[]>(SEED_USERS)
   const [roles, setRoles] = useState<Role[]>(SEED_ROLES)
@@ -86,6 +92,8 @@ function AppContent() {
 
   const isUserManagement = activeModule === 'User Management'
   const isMasterData = activeModule === 'Master Data Management'
+  const isForecasting = activeModule === 'Forecasting'
+  const isIntegration = activeModule === 'Integration & Offline Sync Management'
 
   return (
     <AppShell
@@ -130,6 +138,10 @@ function AppContent() {
           setOrganisations={setOrganisations}
           setFacilities={setRegisteredFacilities}
         />
+      ) : isForecasting ? (
+        <ForecastingPage tab={forecastingTab} onTabChange={setForecastingTab} />
+      ) : isIntegration ? (
+        <IntegrationPage tab={integrationTab} onTabChange={setIntegrationTab} />
       ) : (
         <ModulePlaceholder
           title={activeModule}

@@ -224,3 +224,181 @@ export interface RegisteredFacility {
   assignedUsers: number
   updatedAt: string
 }
+
+/* ------------------------------------------------------------------ */
+/* Integration & Offline Sync Management                              */
+/* ------------------------------------------------------------------ */
+
+export type IntegrationTab =
+  | 'Integration Overview'
+  | 'Connected Integrations'
+  | 'Sync Management'
+  | 'Offline Sync Management'
+  | 'Errors & Conflicts'
+  | 'Device Management'
+  | 'Sync Settings'
+
+export const INTEGRATION_CATEGORIES = [
+  'ERP Systems',
+  'Hospital Management Systems',
+  'Pharmacy Systems',
+  'Accounting Systems',
+  'Supplier Systems',
+  'API Integrations',
+] as const
+
+export type IntegrationCategory = (typeof INTEGRATION_CATEGORIES)[number]
+
+export type IntegrationStatus = 'Active' | 'Inactive' | 'Failed' | 'Connecting'
+
+export interface IntegrationRecord {
+  id: string
+  name: string
+  category: IntegrationCategory
+  provider: string
+  description: string
+  endpoint: string
+  status: IntegrationStatus
+  lastSync: string | null
+  frequency: string
+  owner: string
+  connectedAt: string
+}
+
+export type SyncDirection = 'Inbound' | 'Outbound' | 'Bidirectional'
+
+export type SyncStatus = 'Successful' | 'Pending' | 'Failed' | 'In Progress'
+
+export interface SyncActivity {
+  id: string
+  integrationId: string
+  integrationName: string
+  dataType: string
+  direction: SyncDirection
+  records: number
+  date: string
+  status: SyncStatus
+  duration: string
+  message: string
+}
+
+export type OfflineDeviceStatus = 'Pending' | 'Syncing' | 'Synced' | 'Conflict' | 'Offline'
+
+export interface OfflineDevice {
+  id: string
+  name: string
+  type: string
+  assignedUser: string
+  facility: string
+  pendingRecords: number
+  lastSync: string
+  status: OfflineDeviceStatus
+  storageUsed: number
+  appVersion: string
+}
+
+export type DeviceStatus = 'Active' | 'Offline' | 'Revoked'
+
+export interface DeviceRecord {
+  id: string
+  name: string
+  type: string
+  assignedUser: string
+  facility: string
+  lastSync: string
+  registeredAt: string
+  status: DeviceStatus
+  os: string
+  appVersion: string
+  pendingRecords: number
+}
+
+export type SyncIssueType =
+  | 'Sync Error'
+  | 'Failed Record'
+  | 'Duplicate Record'
+  | 'Data Conflict'
+
+export type SyncIssueStatus = 'Open' | 'Under Review' | 'Retrying' | 'Resolved'
+
+export interface SyncIssue {
+  id: string
+  recordId: string
+  source: string
+  sourceType: 'Integration' | 'Device'
+  type: SyncIssueType
+  date: string
+  status: SyncIssueStatus
+  details: string
+  affectedRecords: number
+  resolution: string | null
+}
+
+export interface SyncSettings {
+  automaticSync: boolean
+  syncFrequency: string
+  manualSyncAvailable: boolean
+  offlineAccess: boolean
+  offlineActivities: string[]
+  notifySuccess: boolean
+  notifyFailure: boolean
+  notifyOfflineDevice: boolean
+}
+
+/* ------------------------------------------------------------------ */
+/* Forecasting                                                        */
+/* ------------------------------------------------------------------ */
+
+export type ForecastingTab =
+  | 'Forecasting Overview'
+  | 'Demand Forecasting'
+  | 'Stock Depletion Forecast'
+  | 'Replenishment Forecast'
+  | 'Expiry Forecast'
+  | 'Forecast Reports'
+
+export type ForecastGranularity = 'Daily' | 'Weekly' | 'Monthly'
+
+export type ForecastPeriod = 'Next 7 days' | 'Next 30 days' | 'Next 90 days'
+
+export type ForecastRisk = 'Critical' | 'High' | 'Medium' | 'Low'
+
+export interface ForecastItem {
+  id: string
+  name: string
+  sku: string
+  category: string
+  location: string
+  unit: string
+  currentStock: number
+  avgDailyConsumption: number
+  unitCost: number
+  leadTimeDays: number
+  safetyStock: number
+  monthlyHistory: number[]
+  updatedAt: string
+}
+
+export type ExpiryRisk = 'Expired' | 'Critical' | 'High' | 'Medium' | 'Low'
+
+export interface ExpiryBatch {
+  id: string
+  itemName: string
+  sku: string
+  batch: string
+  category: string
+  location: string
+  quantity: number
+  unitCost: number
+  expiryDate: string
+  receivedAt: string
+}
+
+export type ReplenishmentStatus = 'Urgent' | 'Due Soon' | 'Planned' | 'Sufficient'
+
+export type ForecastReportCategory =
+  | 'Demand Forecast Report'
+  | 'Stock Depletion Report'
+  | 'Replenishment Forecast Report'
+  | 'Expiry Forecast Report'
+  | 'Forecast Accuracy Report'
