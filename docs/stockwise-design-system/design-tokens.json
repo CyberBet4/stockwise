@@ -1,0 +1,291 @@
+{
+  "$meta": {
+    "name": "StockWise Design System Tokens",
+    "version": "1.0.0",
+    "source": {
+      "figmaFile": "StockWise Design",
+      "fileKey": "3WSpJMPH2qr1nd5AIjEhtD",
+      "section": "Inventory",
+      "sectionNodeId": "140:8235",
+      "url": "https://www.figma.com/design/3WSpJMPH2qr1nd5AIjEhtD/StockWise-Design?node-id=140-8235"
+    },
+    "extracted": "2026-12-02",
+    "method": "Figma MCP design context, published variables, node metadata, and rendered screenshots. Values marked with confidence 'observed' or 'estimated' were not available as a named Figma variable.",
+    "referenceViewport": { "width": 1280, "height": 810 }
+  },
+  "color": {
+    "brand": {
+      "primary-900": { "value": "#092A16", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Primary Color/primary color-900" },
+      "primary-800": { "value": "#0C381D", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Primary Color/primary color-800" },
+      "primary-600": { "value": "#145C2F", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Primary Color/primary color-600" },
+      "primary-500": { "value": "#166534", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Primary Color/primary color-500" },
+      "primary-100": { "value": "#B7CFC0", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Primary Color/primary color-100" },
+      "primary-50": { "value": "#E8F0EB", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Primary Color/primary color-50" },
+      "sidebar-base": { "value": "#245737", "type": "color", "confidence": "exact", "source": "Screen frame fill behind the sidebar and main panel" },
+      "sidebar-gradient-start": { "value": "#0A4822", "type": "color", "confidence": "estimated", "source": "Sampled from sidebar artwork; implemented as a gradient/ring illustration, not a flat fill" },
+      "sidebar-gradient-end": { "value": "#0E5730", "type": "color", "confidence": "estimated", "source": "Sampled from sidebar artwork; implemented as a gradient/ring illustration, not a flat fill" }
+    },
+    "neutral": {
+      "secondary-600": { "value": "#1B1B1B", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Secondary Color/secondary color-600" },
+      "secondary-500": { "value": "#1E1E1E", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Secondary Color/secondary color-500" },
+      "secondary-400": { "value": "#4B4B4B", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Secondary Color/secondary color-400" },
+      "secondary-300": { "value": "#686868", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Secondary Color/secondary color-300" },
+      "secondary-200": { "value": "#989898", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Secondary Color/secondary color-200" },
+      "secondary-100": { "value": "#B9B9B9", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Secondary Color/secondary color-100" },
+      "secondary-50": { "value": "#E9E9E9", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Secondary Color/secondary color-50" }
+    },
+    "text": {
+      "primary": { "value": "#0F172A", "type": "color", "confidence": "exact", "source": "Page titles, modal titles" },
+      "heading": { "value": "#0D0D0D", "type": "color", "confidence": "exact", "source": "Detail drawer section heading" },
+      "body": { "value": "#1E1E1E", "type": "color", "confidence": "exact", "source": "Card values, detail headings, active tab labels" },
+      "body-secondary": { "value": "#4B4B4B", "type": "color", "confidence": "exact", "source": "Table headers, dropdown values" },
+      "secondary": { "value": "#686868", "type": "color", "confidence": "exact", "source": "Table cells, descriptions, captions" },
+      "muted": { "value": "#989898", "type": "color", "confidence": "exact", "source": "Menu group labels, page meta labels" },
+      "placeholder": { "value": "#B9B9B9", "type": "color", "confidence": "exact", "source": "Input and search placeholders" },
+      "on-brand": { "value": "#FFFFFF", "type": "color", "confidence": "exact", "source": "Text on primary and destructive buttons" },
+      "on-sidebar": { "value": "#E9E9E9", "type": "color", "confidence": "exact", "source": "Sidebar nav labels and icons" },
+      "on-sidebar-muted": { "value": "rgba(255,255,255,0.5)", "type": "color", "confidence": "exact", "source": "Sidebar role label" }
+    },
+    "surface": {
+      "page": { "value": "#FAFCFA", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Background/background-300 and main content panel fill" },
+      "card": { "value": "#FFFFFF", "type": "color", "confidence": "exact" },
+      "subtle": { "value": "#FBFBFB", "type": "color", "confidence": "exact", "source": "Modal/drawer header and footer, menu header, nested table header" },
+      "table-header": { "value": "#FCFCFC", "type": "color", "confidence": "exact" },
+      "table-row": { "value": "#FFFFFF", "type": "color", "confidence": "exact" },
+      "chip": { "value": "#F7F7F7", "type": "color", "confidence": "exact", "source": "Batch ID chip" },
+      "hover": { "value": "#F5F5F5", "type": "color", "confidence": "exact", "source": "Tab hover" },
+      "disabled": { "value": "#F5F5F7", "type": "color", "confidence": "exact", "source": "Read-only/disabled input fill" },
+      "quantity-field": { "value": "#EFEFF3", "type": "color", "confidence": "exact", "source": "Quantity stepper value field" },
+      "group-divider": { "value": "#F1F1F4", "type": "color", "confidence": "exact", "source": "4px menu group separator" }
+    },
+    "border": {
+      "border-300": { "value": "#EEEFF2", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Border/border-300" },
+      "border-500": { "value": "#E5E7EB", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Border/border-500" },
+      "border-600": { "value": "#D0D2D6", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Border/border-600" },
+      "table-outer": { "value": "#E2E8F0", "type": "color", "confidence": "exact", "source": "Table container border" },
+      "table-divider": { "value": "#EFEFF3", "type": "color", "confidence": "exact", "source": "Table cell and row dividers" },
+      "card": { "value": "#E2E4E9", "type": "color", "confidence": "exact", "source": "Summary and detail cards" },
+      "card-soft": { "value": "#E9E9E9", "type": "color", "confidence": "exact", "source": "Nested summary blocks and batch cards" },
+      "menu": { "value": "#D3DCE8", "type": "color", "confidence": "exact", "source": "Dropdown and drawer/modal outer border" },
+      "secondary-button": { "value": "#ECECF0", "type": "color", "confidence": "exact", "source": "Standard secondary button border" },
+      "table-action-button": { "value": "#E8E8E8", "type": "color", "confidence": "exact", "source": "Table row View/Restore button border" },
+      "input": { "value": "#D0D2D6", "type": "color", "confidence": "exact", "source": "Input and select border" },
+      "input-focus": { "value": "#097031", "type": "color", "confidence": "exact", "source": "Focused input 1px ring; 2px outer ring rgba(8,107,46,0.16)" },
+      "header": { "value": "#EEEFF2", "type": "color", "confidence": "exact", "source": "Top header bottom border" },
+      "menu-item": { "value": "#E5E5EB", "type": "color", "confidence": "exact", "source": "Menu item divider" },
+      "modal-header": { "value": "#E2E2E9", "type": "color", "confidence": "exact", "source": "Modal/drawer header and footer divider" },
+      "timeline": { "value": "#E2E2E9", "type": "color", "confidence": "exact", "source": "Timeline card border" }
+    },
+    "status": {
+      "success": {
+        "bg": { "value": "#DCFCE7", "type": "color", "confidence": "exact" },
+        "text": { "value": "#008236", "type": "color", "confidence": "exact" },
+        "soft": { "value": "#E8F6ED", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Success/success-50" }
+      },
+      "warning": {
+        "bg": { "value": "#FEF3C7", "type": "color", "confidence": "exact" },
+        "text": { "value": "#A16207", "type": "color", "confidence": "exact" },
+        "bg-orange": { "value": "#FFEDD5", "type": "color", "confidence": "exact", "source": "Near-expiry badge" },
+        "text-orange": { "value": "#B45309", "type": "color", "confidence": "exact", "source": "Near-expiry badge" },
+        "text-amber": { "value": "#92400E", "type": "color", "confidence": "exact", "source": "Awaiting Return badge" },
+        "text-muted": { "value": "#927000", "type": "color", "confidence": "exact", "source": "Monitor stock health badge" }
+      },
+      "danger": {
+        "bg": { "value": "#FEE2E2", "type": "color", "confidence": "exact" },
+        "text": { "value": "#B91C1C", "type": "color", "confidence": "exact" },
+        "strong": { "value": "#DC2626", "type": "color", "confidence": "exact", "source": "Figma variable Foundation /Error/error-500" },
+        "bg-expired": { "value": "#FECACA", "type": "color", "confidence": "exact" },
+        "text-expired": { "value": "#991B1B", "type": "color", "confidence": "exact" },
+        "soft": { "value": "#FFE2E2", "type": "color", "confidence": "exact", "source": "Confirm-modal icon container" },
+        "soft-alt": { "value": "#FCE9E9", "type": "color", "confidence": "exact", "source": "Alert banner icon container" },
+        "text-dark": { "value": "#5C1010", "type": "color", "confidence": "exact", "source": "Alert banner title" }
+      },
+      "info": {
+        "bg": { "value": "#DBEAFE", "type": "color", "confidence": "exact" },
+        "text": { "value": "#1D4ED8", "type": "color", "confidence": "exact" },
+        "chip-bg": { "value": "#EFF6FF", "type": "color", "confidence": "exact", "source": "Transfer/Dispense transaction chip and blue timeline icon" },
+        "chip-text": { "value": "#1447E6", "type": "color", "confidence": "exact" },
+        "cyan-soft": { "value": "#ECFEFF", "type": "color", "confidence": "exact", "source": "Transfer Sent timeline icon" }
+      },
+      "neutral": {
+        "bg": { "value": "#F3F4F6", "type": "color", "confidence": "exact" },
+        "text": { "value": "#4B5563", "type": "color", "confidence": "exact" },
+        "orange-soft": { "value": "#FFF7ED", "type": "color", "confidence": "exact", "source": "Damaged stock callout" },
+        "orange-border": { "value": "#F59E0B", "type": "color", "confidence": "exact", "source": "Damaged stock callout border" }
+      },
+      "purple": {
+        "soft": { "value": "#F3E8FF", "type": "color", "confidence": "exact", "source": "Supplier Return timeline icon container" }
+      }
+    }
+  },
+  "typography": {
+    "families": {
+      "primary": { "value": "General Sans", "confidence": "exact" },
+      "form-label": { "value": "Plus Jakarta Sans", "confidence": "exact", "note": "Used for 12px form labels and 11px transaction-type chips only." },
+      "legacy-ui": { "value": "Inter", "confidence": "exact", "note": "Used on some table action buttons, menu items, and pagination page-size control. Treat as an inconsistency, not the primary family." }
+    },
+    "weights": {
+      "medium": 500,
+      "semibold": 600
+    },
+    "letterSpacing": { "value": "0", "confidence": "exact" },
+    "scale": {
+      "display": { "size": 28, "lineHeight": "normal (approx 34)", "weight": 600, "family": "General Sans" },
+      "stat": { "size": 22, "lineHeight": "normal", "weight": 600, "family": "General Sans" },
+      "page-title": { "size": 19, "lineHeight": 1.2, "weight": 600, "family": "General Sans" },
+      "metric": { "size": 18, "lineHeight": "normal", "weight": 600, "family": "General Sans" },
+      "section-title": { "size": 16, "lineHeight": "normal", "weight": 600, "family": "General Sans" },
+      "modal-title": { "size": 16, "lineHeight": 1.2, "weight": 500, "family": "General Sans" },
+      "body-large": { "size": 16, "lineHeight": 1.2, "weight": 500, "family": "General Sans" },
+      "table-header": { "size": 14, "lineHeight": 1.2, "weight": 500, "family": "General Sans" },
+      "body": { "size": 13, "lineHeight": 1.2, "weight": 500, "family": "General Sans" },
+      "body-strong": { "size": 13, "lineHeight": "normal", "weight": 600, "family": "General Sans" },
+      "label": { "size": 12, "lineHeight": "18px", "weight": 600, "family": "Plus Jakarta Sans" },
+      "small": { "size": 12, "lineHeight": "normal", "weight": 500, "family": "General Sans" },
+      "caption": { "size": 11, "lineHeight": 1.2, "weight": 500, "family": "General Sans" },
+      "overline": { "size": 10, "lineHeight": 1.2, "weight": 600, "family": "General Sans", "note": "Uppercase sidebar section labels and menu group labels." },
+      "chip": { "size": 11, "lineHeight": "16.5px", "weight": 600, "family": "Plus Jakarta Sans" }
+    }
+  },
+  "spacing": {
+    "2xs": { "value": 2, "unit": "px" },
+    "xs": { "value": 4, "unit": "px" },
+    "sm": { "value": 6, "unit": "px" },
+    "sm-plus": { "value": 8, "unit": "px" },
+    "md": { "value": 12, "unit": "px" },
+    "lg": { "value": 16, "unit": "px" },
+    "xl": { "value": 20, "unit": "px" },
+    "2xl": { "value": 24, "unit": "px" },
+    "3xl": { "value": 32, "unit": "px" }
+  },
+  "radii": {
+    "chip-tiny": { "value": 4, "unit": "px", "usage": "Transaction-type chips" },
+    "org-chip": { "value": 6, "unit": "px", "usage": "Location/organization chip" },
+    "chip": { "value": 8, "unit": "px", "usage": "Batch ID chips, inactive tabs, menu item icons" },
+    "pagination": { "value": 10, "unit": "px", "usage": "Pagination buttons; also quantity stepper value field" },
+    "control": { "value": 12, "unit": "px", "usage": "Buttons, tab bar, menu, cards inside cards, icon-only more button" },
+    "input": { "value": 14, "unit": "px", "usage": "Text inputs, selects, header search field, modal icon container" },
+    "panel": { "value": 16, "unit": "px", "usage": "Cards, modals, drawers, content panel" },
+    "timeline-icon": { "value": 20, "unit": "px", "usage": "40px circular timeline icon container" },
+    "pill": { "value": 100, "unit": "px", "usage": "All status badges" }
+  },
+  "shadows": {
+    "button-secondary": { "value": "drop-shadow(0px 1px 1px rgba(0,0,0,0.03))", "confidence": "exact" },
+    "button-primary": {
+      "value": "drop-shadow(0px 1px 1px rgba(0,0,0,0.23)), inset 0px 4px 4px 0px rgba(255,255,255,0.07)",
+      "confidence": "exact"
+    },
+    "input": { "value": "0px 1px 4px 0px rgba(0,0,0,0.03)", "confidence": "exact" },
+    "input-focus": { "value": "0 0 0 1px #097031, 0 0 0 2px rgba(8,107,46,0.16)", "confidence": "exact" },
+    "table-action": { "value": "none (border only)", "confidence": "exact" },
+    "card": { "value": "none (border only)", "confidence": "exact" },
+    "menu": { "value": "0px 4px 12px 4px rgba(0,0,0,0.04)", "confidence": "exact" },
+    "modal": { "value": "0px 9px 50px -12px rgba(0,0,0,0.25)", "confidence": "exact" },
+    "confirm-modal": { "value": "0px 25px 25px rgba(0,0,0,0.25)", "confidence": "exact" },
+    "drawer": { "value": "0px 9px 50px -12px rgba(0,0,0,0.25)", "confidence": "exact" },
+    "quantity-control": { "value": "0 1px 4px rgba(0,0,0,0.09), 0 0 0 1px #E5E7EB", "confidence": "exact" }
+  },
+  "dimensions": {
+    "app": {
+      "reference-frame": { "width": 1280, "height": 810, "confidence": "exact" },
+      "sidebar-width": { "value": 235, "unit": "px", "confidence": "exact" },
+      "top-header-height": { "value": 64, "unit": "px", "confidence": "exact" },
+      "content-panel-width": { "value": 1037, "unit": "px", "confidence": "exact" },
+      "content-panel-radius": { "value": 16, "unit": "px", "confidence": "exact" },
+      "content-panel-offset": { "top": 8, "right": 8, "left": 235, "confidence": "exact" },
+      "list-content-padding": { "value": 16, "unit": "px", "confidence": "exact" },
+      "detail-content-padding": { "value": 24, "unit": "px", "confidence": "exact" },
+      "list-content-width": { "value": 1005, "unit": "px", "confidence": "exact" },
+      "detail-content-width": { "value": 989, "unit": "px", "confidence": "exact" },
+      "detail-breadcrumb-bar-height": { "value": 53, "unit": "px", "confidence": "exact" }
+    },
+    "sidebar": {
+      "logo-area-height": { "value": 64, "unit": "px", "confidence": "exact" },
+      "logo-mark": { "value": 32, "unit": "px", "confidence": "exact" },
+      "nav-item-width": { "value": 203, "unit": "px", "confidence": "exact" },
+      "nav-item-height": { "value": 36, "unit": "px", "confidence": "exact" },
+      "nav-item-gap": { "value": 12, "unit": "px", "confidence": "exact" },
+      "nav-icon": { "value": 16, "unit": "px", "confidence": "exact" },
+      "nav-label-size": { "value": 13, "unit": "px", "confidence": "exact" },
+      "footer-height": { "value": 61, "unit": "px", "confidence": "exact" }
+    },
+    "buttons": {
+      "default-height": { "value": 39, "unit": "px", "confidence": "exact" },
+      "compact-height": { "value": 36, "unit": "px", "confidence": "exact" },
+      "table-action-height": { "value": 27, "unit": "px", "confidence": "exact" },
+      "icon-only-close": { "value": 28, "unit": "px", "confidence": "exact" },
+      "icon-only-more": { "value": 36, "unit": "px", "confidence": "exact" }
+    },
+    "forms": {
+      "input-height": { "value": 46, "unit": "px", "confidence": "exact" },
+      "search-height": { "value": 38, "unit": "px", "confidence": "exact" },
+      "search-width": { "value": 265, "unit": "px", "confidence": "exact" },
+      "quantity-stepper-height": { "value": 42, "unit": "px", "confidence": "exact" },
+      "quantity-stepper-width": { "value": 235, "unit": "px", "confidence": "exact" },
+      "textarea-height": { "value": 142, "unit": "px", "confidence": "exact" },
+      "label-to-control-gap": { "value": 6, "unit": "px", "confidence": "exact" },
+      "field-group-gap": { "value": 8, "unit": "px", "confidence": "exact" },
+      "toggle-width": { "value": 36, "unit": "px", "confidence": "exact" },
+      "toggle-height": { "value": 20, "unit": "px", "confidence": "exact" }
+    },
+    "table": {
+      "container-width": { "value": 1005, "unit": "px", "confidence": "exact", "note": "Outer container on the list screens" },
+      "container-radius": { "value": 12, "unit": "px", "confidence": "exact" },
+      "header-height": { "value": 45, "unit": "px", "confidence": "exact" },
+      "row-height": { "value": 47, "unit": "px", "confidence": "exact" },
+      "footer-height": { "value": 57, "unit": "px", "confidence": "exact" },
+      "cell-padding-x": { "value": 16, "unit": "px", "confidence": "exact" },
+      "cell-padding-y": { "value": 14, "unit": "px", "confidence": "exact" },
+      "visible-rows": { "value": 10, "unit": "rows", "confidence": "exact" }
+    },
+    "modal": {
+      "form-width": { "value": 512, "unit": "px", "confidence": "exact" },
+      "form-height": { "value": 720, "unit": "px", "confidence": "exact", "note": "Full-length receive/issue/adjust modal frame" },
+      "compact-form-height": { "value": 472, "unit": "px", "confidence": "exact", "note": "Short receive modal frame" },
+      "header-height": { "value": 61, "unit": "px", "confidence": "exact" },
+      "footer-height": { "value": 69, "unit": "px", "confidence": "exact" },
+      "confirm-width": { "value": 384, "unit": "px", "confidence": "exact" },
+      "confirm-min-height": { "value": 243, "unit": "px", "confidence": "exact" },
+      "icon-container": { "value": 48, "unit": "px", "confidence": "exact" },
+      "body-padding": { "value": 16, "unit": "px", "confidence": "exact" },
+      "confirm-body-padding": { "top": 24, "right": 16, "bottom": 16, "left": 16, "confidence": "exact" }
+    },
+    "drawer": {
+      "width": { "value": 402, "unit": "px", "confidence": "exact" },
+      "form-height": { "value": 725, "unit": "px", "confidence": "exact" },
+      "header-height": { "value": 61, "unit": "px", "confidence": "exact" },
+      "footer-height": { "value": 69, "unit": "px", "confidence": "exact" },
+      "body-padding": { "value": 16, "unit": "px", "confidence": "exact" },
+      "outer-radius": { "value": 16, "unit": "px", "confidence": "exact", "note": "Left corners only (rounded-bl, rounded-tl)" }
+    },
+    "menu": {
+      "more-menu-width": { "value": 253, "unit": "px", "confidence": "exact" },
+      "filter-menu-width": { "value": 180, "unit": "px", "confidence": "exact" },
+      "item-height": { "value": 39, "unit": "px", "confidence": "exact" },
+      "item-padding-x": { "value": 16, "unit": "px", "confidence": "exact" },
+      "item-icon": { "value": 15, "unit": "px", "confidence": "exact" }
+    }
+  },
+  "layout": {
+    "header": {
+      "height": 64,
+      "paddingX": 16,
+      "borderBottom": "1px #EEEFF2",
+      "left": "Location selector + organization chip",
+      "right": "Search 265x38 + Notification control 39h",
+      "background": "#FFFFFF"
+    },
+    "page": {
+      "background": "#FAFCFA",
+      "listPaddingX": 16,
+      "detailPaddingX": 24,
+      "titleToTabsGap": 12,
+      "tabsToTableGap": 13,
+      "cardGap": 12,
+      "sectionGap": 24
+    },
+    "zIndex": {
+      "note": "Not defined in Figma; treat as a documentation gap. Menus visually overlay cards; drawers and modals overlay the page."
+    }
+  }
+}
