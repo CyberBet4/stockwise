@@ -1,16 +1,14 @@
 import React, { useMemo, useState } from 'react'
-import { Info, Save } from '../../components/ui/icons'
+import { CalendarDays, Info, Save } from '../../components/ui/icons'
 import { ForecastingHeader } from './ForecastingHeader'
 import { SummaryCard } from '../../components/layout/PageHeader'
 import { Button } from '../../components/ui/Button'
 import { Badge, StatusBadge } from '../../components/ui/Badge'
-import { FilterSelect, Input } from '../../components/ui/Field'
 import { SecondaryTabs } from '../../components/ui/SecondaryTabs'
 import { Table, TableEmpty, TableShell, Td, Th, Tr } from '../../components/tables/Table'
 import { Pagination } from '../../components/tables/Pagination'
 import { useToast } from '../../components/feedback/ToastProvider'
 import {
-  FORECAST_LOCATIONS,
   SEED_EXPIRY_BATCHES,
   SEED_FORECAST_ITEMS,
 } from '../../data/forecasting'
@@ -41,6 +39,11 @@ import {
   addDays,
 } from './forecastingUtils'
 import { SectionCard } from '../integrations/shared'
+import {
+  ForecastDatePanel,
+  ForecastFilterBar,
+  forecastLocationFilter,
+} from './ForecastFilters'
 
 const REPORT_CATEGORIES: ForecastReportCategory[] = [
   'Demand Forecast Report',
@@ -446,6 +449,25 @@ export function ForecastReportsScreen({ onOpenTab }: ForecastReportsScreenProps)
     setPage(1)
   }
 
+  const handleFilterChange = (key: string, value: string) => {
+    if (key === 'location') setLocation(value)
+    if (key === 'date') setDatePreset(value || 'Last 30 days')
+    setPage(1)
+  }
+
+  const filterCategories = [
+    forecastLocationFilter(),
+    {
+      value: 'date',
+      label: 'Date Range',
+      icon: <CalendarDays size={15} />,
+      options: [
+        ...Object.keys(DATE_PRESETS).map((value) => ({ value, label: value })),
+        { value: 'Custom range', label: 'Custom range' },
+      ],
+    },
+  ]
+
   const exportReport = () => {
     const header = report.columns.map((column) => column.label)
     const rows = report.rows.map((row) => row.cells.map(cellText))
@@ -463,20 +485,15 @@ export function ForecastReportsScreen({ onOpenTab }: ForecastReportsScreenProps)
         tab="Forecast Reports"
         onTabChange={onOpenTab}
         actions={
-          <>
-            <Button variant="secondary" size="default" onClick={resetFilters}>
-              Reset Filters
-            </Button>
-            <Button
-              variant="primary"
-              size="default"
-              icon={<Save size={15} />}
-              onClick={exportReport}
-              disabled={!report.rows.length}
-            >
-              Export CSV
-            </Button>
-          </>
+          <Button
+            variant="primary"
+            size="default"
+            icon={<Save size={15} />}
+            onClick={exportReport}
+            disabled={!report.rows.length}
+          >
+            Export CSV
+          </Button>
         }
       />
 
@@ -493,64 +510,39 @@ export function ForecastReportsScreen({ onOpenTab }: ForecastReportsScreenProps)
         <span className="text-[10.5px] text-[#989898]">{rangeLabel}</span>
       </div>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
-        <FilterSelect
-          value={location}
-          onChange={(value) => {
-            setLocation(value)
-            setPage(1)
-          }}
-          options={FORECAST_LOCATIONS.map((value) => ({ value, label: value }))}
-          placeholder="All locations"
-          ariaLabel="Filter report by location"
-          className="w-[190px]"
-        />
-        <FilterSelect
-          value={datePreset}
-          onChange={(value) => {
-            setDatePreset(value || 'Last 30 days')
-            setPage(1)
-          }}
-          options={[
-            ...Object.keys(DATE_PRESETS).map((value) => ({ value, label: value })),
-            { value: 'Custom range', label: 'Custom range' },
-          ]}
-          placeholder="Date range"
-          ariaLabel="Filter report by date range"
-          className="w-[165px]"
-        />
-        {datePreset === 'Custom range' ? (
+      <ForecastFilterBar
+        categories={filterCategories}
+        values={{ location, date: datePreset }}
+        onChange={handleFilterChange}
+        onClear={resetFilters}
+        ariaLabel="Filter forecast report"
+        trailing={
           <>
-            <Input
-              compact
-              type="date"
-              value={customFrom}
-              onChange={(event) => {
-                setCustomFrom(event.target.value)
-                setPage(1)
-              }}
-              aria-label="Report from date"
-              className="w-[150px]"
-            />
-            <Input
-              compact
-              type="date"
-              value={customTo}
-              onChange={(event) => {
-                setCustomTo(event.target.value)
-                setPage(1)
-              }}
-              aria-label="Report to date"
-              className="w-[150px]"
-            />
+            {report.rows.length} records
+            <br />
+            Report period: {reportDays} days
           </>
-        ) : null}
-        <div className="ml-auto text-[10.5px] leading-[1.4] text-[#989898]">
-          {report.rows.length} records
-          <br />
-          Report period: {reportDays} days
-        </div>
-      </div>
+        }
+        renderPanel={(activeCategory, helpers) =>
+          activeCategory.value === 'date' ? (
+            <ForecastDatePanel
+              value={datePreset}
+              from={customFrom}
+              to={customTo}
+              presets={Object.keys(DATE_PRESETS)}
+              onApply={(preset, from, to) => {
+                if (preset === 'Custom range' && from && to) {
+                  setCustomFrom(from)
+                  setCustomTo(to)
+                }
+                setDatePreset(preset)
+                setPage(1)
+              }}
+              onClose={helpers.close}
+            />
+          ) : undefined
+        }
+      />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {report.summary.map((card) => (

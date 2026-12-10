@@ -1,18 +1,15 @@
 import React, { useMemo, useState } from 'react'
-import { Eye, TrendingUp } from '../../components/ui/icons'
+import { Boxes, Eye, TrendingUp } from '../../components/ui/icons'
 import { ForecastingHeader } from './ForecastingHeader'
 import { SummaryCard } from '../../components/layout/PageHeader'
 import { Button } from '../../components/ui/Button'
 import { Badge } from '../../components/ui/Badge'
-import { FilterSelect } from '../../components/ui/Field'
 import { SecondaryTabs } from '../../components/ui/SecondaryTabs'
 import { ActionMenu } from '../../components/ui/ActionMenu'
 import { Table, TableEmpty, TableShell, Td, Th, Tr, RowActionButton } from '../../components/tables/Table'
 import { Pagination } from '../../components/tables/Pagination'
 import { LineChart, BarChart } from '../../components/charts/Charts'
 import {
-  FORECAST_CATEGORIES,
-  FORECAST_LOCATIONS,
   FORECAST_PERIODS,
   SEED_FORECAST_ITEMS,
   seasonFactor,
@@ -26,6 +23,7 @@ import {
   periodDays,
 } from './forecastingUtils'
 import { SectionCard, EmptyState } from '../integrations/shared'
+import { ForecastFilterBar, forecastCategoryFilter, forecastLocationFilter, forecastPeriodFilter } from './ForecastFilters'
 import { ForecastItemDetailsModal } from './ForecastModals'
 
 interface DemandForecastingScreenProps {
@@ -118,6 +116,42 @@ export function DemandForecastingScreen({ onOpenTab }: DemandForecastingScreenPr
     setPage(1)
   }
 
+  const clearFilters = () => {
+    setItemId('')
+    setCategory('')
+    setLocation('')
+    setPeriod('Next 30 days')
+    setPage(1)
+  }
+
+  const handleFilterChange = (key: string, value: string) => {
+    if (key === 'item') setItemId(value)
+    if (key === 'category') {
+      setCategory(value)
+      setItemId('')
+    }
+    if (key === 'location') {
+      setLocation(value)
+      setItemId('')
+    }
+    if (key === 'period') setPeriod(value || 'Next 30 days')
+    setPage(1)
+  }
+
+  const filterCategories = [
+    {
+      value: 'item',
+      label: 'Item',
+      icon: <Boxes size={15} />,
+      options: itemOptions,
+      searchable: true,
+      searchPlaceholder: 'Search items',
+    },
+    forecastCategoryFilter(),
+    forecastLocationFilter(),
+    forecastPeriodFilter(FORECAST_PERIODS),
+  ]
+
   return (
     <div className="flex flex-col gap-4">
       <ForecastingHeader
@@ -165,62 +199,20 @@ export function DemandForecastingScreen({ onOpenTab }: DemandForecastingScreenPr
         />
       </div>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
-        <FilterSelect
-          value={itemId}
-          onChange={(value) => {
-            setItemId(value)
-            setPage(1)
-          }}
-          options={itemOptions}
-          placeholder="All items"
-          ariaLabel="Filter by item"
-          className="w-[210px]"
-        />
-        <FilterSelect
-          value={category}
-          onChange={(value) => {
-            setCategory(value)
-            setItemId('')
-            setPage(1)
-          }}
-          options={FORECAST_CATEGORIES.map((value) => ({ value, label: value }))}
-          placeholder="All categories"
-          ariaLabel="Filter by category"
-          className="w-[190px]"
-        />
-        <FilterSelect
-          value={location}
-          onChange={(value) => {
-            setLocation(value)
-            setItemId('')
-            setPage(1)
-          }}
-          options={FORECAST_LOCATIONS.map((value) => ({ value, label: value }))}
-          placeholder="All locations"
-          ariaLabel="Filter by location"
-          className="w-[190px]"
-        />
-        <FilterSelect
-          value={period}
-          onChange={(value) => {
-            setPeriod(value || 'Next 30 days')
-            setPage(1)
-          }}
-          options={FORECAST_PERIODS.map((value) => ({ value, label: value }))}
-          placeholder="Forecast period"
-          ariaLabel="Forecast period"
-          className="w-[160px]"
-        />
-        <Button variant="ghost" size="small" onClick={resetFilters}>
-          Reset
-        </Button>
-        <div className="ml-auto text-[10.5px] leading-[1.4] text-[#989898]">
-          Reference date 07 Dec 2026
-          <br />
-          {period} · {chart.granularityLabel.toLowerCase()} view
-        </div>
-      </div>
+      <ForecastFilterBar
+        categories={filterCategories}
+        values={{ item: itemId, category, location, period }}
+        onChange={handleFilterChange}
+        onClear={clearFilters}
+        ariaLabel="Filter demand forecast"
+        trailing={
+          <>
+            Reference date 07 Dec 2026
+            <br />
+            {period} · {chart.granularityLabel.toLowerCase()} view
+          </>
+        }
+      />
 
       {filtered.length ? (
         <>

@@ -3,14 +3,14 @@ import { CalendarDays, Eye, ShieldAlert, Star } from '../../components/ui/icons'
 import { ForecastingHeader } from './ForecastingHeader'
 import { SummaryCard } from '../../components/layout/PageHeader'
 import { StatusBadge } from '../../components/ui/Badge'
-import { SearchInput, FilterSelect } from '../../components/ui/Field'
+import { SearchInput } from '../../components/ui/Field'
 import { Button } from '../../components/ui/Button'
 import { ActionMenu } from '../../components/ui/ActionMenu'
 import { Table, TableEmpty, TableShell, Td, Th, Tr, RowActionButton } from '../../components/tables/Table'
 import { Pagination } from '../../components/tables/Pagination'
 import { BarChart } from '../../components/charts/Charts'
 import { useToast } from '../../components/feedback/ToastProvider'
-import { FORECAST_CATEGORIES, FORECAST_LOCATIONS, SEED_EXPIRY_BATCHES, SEED_FORECAST_ITEMS } from '../../data/forecasting'
+import { SEED_EXPIRY_BATCHES, SEED_FORECAST_ITEMS } from '../../data/forecasting'
 import type { ExpiryRisk, ForecastingTab } from '../../types'
 import {
   expiryAtRiskQuantity,
@@ -24,6 +24,7 @@ import {
   monthlyExpiryRisk,
 } from './forecastingUtils'
 import { SectionCard } from '../integrations/shared'
+import { ForecastFilterBar, forecastCategoryFilter, forecastLocationFilter, forecastRiskFilter } from './ForecastFilters'
 import { ExpiryBatchDetailsModal } from './ForecastModals'
 
 interface ExpiryForecastScreenProps {
@@ -67,6 +68,26 @@ export function ExpiryForecastScreen({ onOpenTab }: ExpiryForecastScreenProps) {
   const safePage = Math.min(page, pageCount)
   const pageRows = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
   const selected = batches.find((batch) => batch.id === selectedId)
+
+  const clearFilters = () => {
+    setCategory('')
+    setLocation('')
+    setRisk('')
+    setPage(1)
+  }
+
+  const handleFilterChange = (key: string, value: string) => {
+    if (key === 'category') setCategory(value)
+    if (key === 'location') setLocation(value)
+    if (key === 'risk') setRisk(value)
+    setPage(1)
+  }
+
+  const filterCategories = [
+    forecastCategoryFilter(),
+    forecastLocationFilter(),
+    forecastRiskFilter(RISK_OPTIONS),
+  ]
 
   const upcoming = batches.filter((batch) => {
     const days = expiryDaysUntil(batch)
@@ -175,57 +196,33 @@ export function ExpiryForecastScreen({ onOpenTab }: ExpiryForecastScreenProps) {
         )}
       </SectionCard>
 
-      <div className="flex flex-wrap items-end gap-3 rounded-[12px] border border-[#E2E8F0] bg-white p-3">
-        <SearchInput
-          value={query}
-          onChange={(value) => {
-            setQuery(value)
-            setPage(1)
-          }}
-          placeholder="Search item, SKU or batch"
-          ariaLabel="Search expiry forecast"
-          className="w-[260px]"
-        />
-        <FilterSelect
-          value={category}
-          onChange={(value) => {
-            setCategory(value)
-            setPage(1)
-          }}
-          options={FORECAST_CATEGORIES.map((value) => ({ value, label: value }))}
-          placeholder="All categories"
-          ariaLabel="Filter by category"
-          className="w-[180px]"
-        />
-        <FilterSelect
-          value={location}
-          onChange={(value) => {
-            setLocation(value)
-            setPage(1)
-          }}
-          options={FORECAST_LOCATIONS.map((value) => ({ value, label: value }))}
-          placeholder="All locations"
-          ariaLabel="Filter by location"
-          className="w-[180px]"
-        />
-        <FilterSelect
-          value={risk}
-          onChange={(value) => {
-            setRisk(value)
-            setPage(1)
-          }}
-          options={RISK_OPTIONS.map((value) => ({ value, label: value }))}
-          placeholder="All risk levels"
-          ariaLabel="Filter by expiry risk"
-          className="w-[160px]"
-        />
-        {flaggedCount ? (
-          <span className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-medium text-[#A16207]">
-            <Star size={13} />
-            {flaggedCount} flagged for redistribution
-          </span>
-        ) : null}
-      </div>
+      <ForecastFilterBar
+        categories={filterCategories}
+        values={{ category, location, risk }}
+        onChange={handleFilterChange}
+        onClear={clearFilters}
+        ariaLabel="Filter expiry forecast"
+        search={
+          <SearchInput
+            value={query}
+            onChange={(value) => {
+              setQuery(value)
+              setPage(1)
+            }}
+            placeholder="Search item, SKU or batch"
+            ariaLabel="Search expiry forecast"
+            className="w-[260px]"
+          />
+        }
+        trailing={
+          flaggedCount ? (
+            <span className="inline-flex items-center gap-1.5 font-medium text-[#A16207]">
+              <Star size={13} />
+              {flaggedCount} flagged for redistribution
+            </span>
+          ) : undefined
+        }
+      />
 
       <TableShell>
         <Table>

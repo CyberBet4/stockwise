@@ -13,6 +13,7 @@ interface FilterSelectorProps {
   selections: FilterSelectionMap
   onToggle: (category: string, value: string) => void
   ariaLabel?: string
+  closeOnToggle?: boolean
   renderPanel?: (
     category: FilterCategoryConfig,
     helpers: { close: () => void },
@@ -24,6 +25,7 @@ export function FilterSelector({
   selections,
   onToggle,
   ariaLabel = 'Filter',
+  closeOnToggle = false,
   renderPanel,
 }: FilterSelectorProps) {
   const [open, setOpen] = useState(false)
@@ -127,7 +129,10 @@ export function FilterSelector({
                       key={active.value}
                       category={active}
                       selectedValues={selections[active.value] ?? []}
-                      onToggle={(value) => onToggle(active.value, value)}
+                      onToggle={(value) => {
+                        onToggle(active.value, value)
+                        if (closeOnToggle) close()
+                      }}
                     />
                   )}
                 </div>

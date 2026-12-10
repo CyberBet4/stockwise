@@ -3,13 +3,13 @@ import { CheckCircle2, Eye, Filter, Plus, RefreshCw } from '../../components/ui/
 import { ForecastingHeader } from './ForecastingHeader'
 import { SummaryCard } from '../../components/layout/PageHeader'
 import { StatusBadge } from '../../components/ui/Badge'
-import { SearchInput, FilterSelect } from '../../components/ui/Field'
+import { SearchInput } from '../../components/ui/Field'
 import { Button } from '../../components/ui/Button'
 import { ActionMenu } from '../../components/ui/ActionMenu'
 import { Table, TableEmpty, TableShell, Td, Th, Tr, RowActionButton } from '../../components/tables/Table'
 import { Pagination } from '../../components/tables/Pagination'
 import { useToast } from '../../components/feedback/ToastProvider'
-import { FORECAST_CATEGORIES, FORECAST_LOCATIONS, SEED_FORECAST_ITEMS } from '../../data/forecasting'
+import { SEED_FORECAST_ITEMS } from '../../data/forecasting'
 import type { ForecastingTab } from '../../types'
 import {
   expectedDeliveryDate,
@@ -23,6 +23,13 @@ import {
   suggestedReorderQuantity,
 } from './forecastingUtils'
 import { SectionCard } from '../integrations/shared'
+import {
+  ForecastFilterBar,
+  REPLENISHMENT_TONES,
+  forecastCategoryFilter,
+  forecastLocationFilter,
+  forecastStatusFilter,
+} from './ForecastFilters'
 import { ForecastItemDetailsModal } from './ForecastModals'
 
 interface ReplenishmentScreenProps {
@@ -86,6 +93,26 @@ export function ReplenishmentScreen({
   const safePage = Math.min(page, pageCount)
   const pageRows = filtered.slice((safePage - 1) * pageSize, safePage * pageSize)
   const selected = items.find((item) => item.id === selectedId)
+
+  const clearFilters = () => {
+    setCategory('')
+    setLocation('')
+    setStatus('')
+    setPage(1)
+  }
+
+  const handleFilterChange = (key: string, value: string) => {
+    if (key === 'category') setCategory(value)
+    if (key === 'location') setLocation(value)
+    if (key === 'status') setStatus(value)
+    setPage(1)
+  }
+
+  const filterCategories = [
+    forecastCategoryFilter(),
+    forecastLocationFilter(),
+    forecastStatusFilter(STATUS_OPTIONS, REPLENISHMENT_TONES),
+  ]
 
   const needing = items.filter((item) => suggestedReorderQuantity(item) > 0)
   const urgent = needing.filter(
@@ -177,51 +204,26 @@ export function ReplenishmentScreen({
         description="Reorder dates use forecast demand during lead time plus safety stock."
         bodyClassName=""
       >
-        <div className="flex flex-wrap items-end gap-3 border-b border-[#EFEFF3] p-3">
-          <SearchInput
-            value={query}
-            onChange={(value) => {
-              setQuery(value)
-              setPage(1)
-            }}
-            placeholder="Search by item or SKU"
-            ariaLabel="Search replenishment forecast"
-            className="w-[250px]"
-          />
-          <FilterSelect
-            value={category}
-            onChange={(value) => {
-              setCategory(value)
-              setPage(1)
-            }}
-            options={FORECAST_CATEGORIES.map((value) => ({ value, label: value }))}
-            placeholder="All categories"
-            ariaLabel="Filter by category"
-            className="w-[175px]"
-          />
-          <FilterSelect
-            value={location}
-            onChange={(value) => {
-              setLocation(value)
-              setPage(1)
-            }}
-            options={FORECAST_LOCATIONS.map((value) => ({ value, label: value }))}
-            placeholder="All locations"
-            ariaLabel="Filter by location"
-            className="w-[175px]"
-          />
-          <FilterSelect
-            value={status}
-            onChange={(value) => {
-              setStatus(value)
-              setPage(1)
-            }}
-            options={STATUS_OPTIONS.map((value) => ({ value, label: value }))}
-            placeholder="All statuses"
-            ariaLabel="Filter by replenishment status"
-            className="w-[160px]"
-          />
-        </div>
+        <ForecastFilterBar
+          categories={filterCategories}
+          values={{ category, location, status }}
+          onChange={handleFilterChange}
+          onClear={clearFilters}
+          ariaLabel="Filter replenishment forecast"
+          className="rounded-none border-x-0 border-t-0 border-b border-[#EFEFF3]"
+          search={
+            <SearchInput
+              value={query}
+              onChange={(value) => {
+                setQuery(value)
+                setPage(1)
+              }}
+              placeholder="Search by item or SKU"
+              ariaLabel="Search replenishment forecast"
+              className="w-[250px]"
+            />
+          }
+        />
 
         <div className="overflow-x-auto">
           <TableShell className="rounded-none border-0">
